@@ -1,0 +1,62 @@
+erDiagram
+    BRANCHES ||--o{ EMPLOYEES : employs
+    BRANCHES ||--o{ ACCOUNTS : hosts
+    CUSTOMERS ||--o{ ACCOUNTS : owns
+    CUSTOMERS |o--o| USERS : "has login"
+    ACCOUNTS ||--o{ TRANSACTIONS : records
+    ACCOUNTS |o--o{ TRANSACTIONS : "other side of transfer"
+    EMPLOYEES |o--o{ EMPLOYEES : manages
+    CUSTOMERS }o--o{ BRANCHES : "banks at (through ACCOUNTS)"
+
+    BRANCHES {
+        int branch_id PK
+        varchar branch_name UK
+        varchar branch_address
+        char ifsc_code UK
+    }
+    EMPLOYEES {
+        int employee_id PK
+        varchar employee_name
+        int branch_id FK
+        varchar designation
+        varchar email UK
+        int manager_id FK
+    }
+    CUSTOMERS {
+        int customer_id PK
+        varchar full_name
+        varchar email UK
+        char phone UK
+        varchar address
+        date date_of_birth
+        date registration_date
+    }
+    ACCOUNTS {
+        int account_id PK
+        int customer_id FK
+        int branch_id FK
+        char account_number UK
+        enum account_type
+        decimal balance
+        enum account_status
+        date opening_date
+    }
+    TRANSACTIONS {
+        bigint transaction_id PK
+        int account_id FK
+        enum transaction_type
+        decimal amount
+        decimal balance_after
+        datetime transaction_date
+        varchar description
+        varchar reference_number UK
+        int related_account_id FK
+    }
+    USERS {
+        int user_id PK
+        varchar username UK
+        varchar password_hash
+        enum role
+        int customer_id FK
+        datetime created_at
+    }
