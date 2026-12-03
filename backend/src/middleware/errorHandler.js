@@ -18,9 +18,13 @@ function errorHandler(err, req, res, next) { // eslint-disable-line no-unused-va
     case 'ER_SIGNAL_EXCEPTION': // raised by our triggers / stored procedures with SIGNAL
       return res.status(400).json({ message: err.sqlMessage });
     case 'ECONNREFUSED':
+    case 'ECONNRESET':
+    case 'ENOTFOUND':
+    case 'ETIMEDOUT':
+    case 'PROTOCOL_CONNECTION_LOST':
     case 'ER_ACCESS_DENIED_ERROR':
     case 'ER_BAD_DB_ERROR':
-      return res.status(503).json({ message: 'Database connection problem. Check backend/.env settings.' });
+      return res.status(503).json({ message: 'Database connection problem. Check database settings.' });
     default:
       console.error(err);
       return res.status(500).json({ message: 'Something went wrong on the server' });

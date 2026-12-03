@@ -128,3 +128,19 @@ Security: passwords stored as salted **scrypt** hashes (Node's built-in `crypto`
 | `ER_SP_DOES_NOT_EXIST … sp_deposit` | Run `procedures.sql` |
 | Port 5000 busy (Mac AirPlay uses 5000 on some systems) | Change `PORT` in `.env` and the proxy target in `frontend/vite.config.js` |
 | Frontend shows network errors | Make sure the backend is running and prints "MySQL connected" |
+
+## 12. Cloud hosting (single-URL production deployment)
+
+The backend serves the built React app (`frontend/dist`) and `/api/*` from a single Node.js server, and supports `DATABASE_URL` / `MYSQL_URL` plus automatic database bootstrap (`AUTO_INIT_DB=true`):
+
+1. **MySQL 8 Database** (must support stored procedures & triggers, e.g. **Railway MySQL**, **Clever Cloud DEV MySQL**, or **Aiven MySQL**):
+   - Copy the `DATABASE_URL` (or `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`).
+2. **Web Service** (**Railway**, **Render**, or any **Docker** host using `Dockerfile`):
+   - **Build Command:** `npm run build`
+   - **Start Command:** `npm start`
+   - **Environment Variables:**
+     - `DATABASE_URL=<your MySQL connection string>`
+     - `DB_SSL=true` (when required by cloud MySQL, e.g. Aiven / Clever Cloud)
+     - `AUTO_INIT_DB=true` (creates tables, sample data, stored procedures, and triggers if `users` table does not exist yet)
+     - `JWT_SECRET=<long random secret>`
+3. Open your live hosted URL and sign in with the demo accounts (`admin` / `Admin@123` or `aarav` / `Customer@123`).

@@ -1,11 +1,12 @@
 // One small wrapper around fetch: adds the login token, parses JSON, throws readable errors.
 const TOKEN_KEY = 'bankease_token';
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
 export const setToken = (t) => (t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY));
 
 export async function api(path, { method = 'GET', body, params } = {}) {
-  let url = `/api${path}`;
+  let url = `${API_BASE}/api${path}`;
   if (params) {
     const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== '' && v != null)).toString();
     if (qs) url += `?${qs}`;
